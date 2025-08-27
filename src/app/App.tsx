@@ -1,22 +1,16 @@
+import { Header } from "@/widgets/header";
+import { HelpChat } from "@/widgets/help-chat";
+import { Sidebar } from "@/widgets/sidebar";
+
 export default function TxPlanProDashboard() {
   return (
-    <div className="h-dvh w-full bg-muted/30">
-      <div className="mx-auto flex h-full max-w-[1200px] gap-4 p-4">
-        {/* Sidebar */}
-        <div className="hidden w-[240px] shrink-0 lg:block">
-          <Sidebar />
-        </div>
+    <div className=" max-w-[1440px] min-h-[674px] ml-auto mr-auto flex items-start gap-4 pt-4 pb-8 px-8 bg-background-dark w-full">
+      <Sidebar />
 
-        {/* Main */}
-        <div className="flex min-w-0 flex-1 flex-col gap-4">
-          <Header />
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <ContactsCard />
-            <ChatCard />
-          </div>
-        </div>
-      </div>
+      <main className="flex-col items-start gap-4 flex-1 grow flex">
+        <Header />
+        <HelpChat />
+      </main>
     </div>
   );
 }
