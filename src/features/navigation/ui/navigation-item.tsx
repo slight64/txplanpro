@@ -20,9 +20,9 @@ export const NavigationItem = ({
     <Button
       variant={isActive ? "default" : "ghost"}
       className={`flex w-[198px] items-center gap-3 px-3 py-2 rounded-[10px]
-        hover:[background-image:var(--background-btn-hover)] h-auto justify-start ${
+        hover:[background:var(--background-btn-hover)] h-auto justify-start ${
           isActive
-            ? "shadow-button-shadow [background-image:var(--background-btn-active)]"
+            ? "shadow-button-shadow [background:var(--background-btn-active)]"
             : ""
         }`}
       onClick={onClick}

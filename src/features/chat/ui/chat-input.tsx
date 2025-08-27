@@ -13,7 +13,7 @@ export function ChatInput({ className }: ChatInputProps) {
   return (
     <div
       className={cn(
-        `bg-[#e8eef3] rounded-3xl overflow-hidden border border-solid border-[#774be5] relative `,
+        `bg-[#e8eef3] rounded-3xl overflow-hidden border border-solid border-btn relative `,
         className
       )}
     >
@@ -22,10 +22,12 @@ export function ChatInput({ className }: ChatInputProps) {
         <FileIcon className="h-7! w-7!  cursor-pointer" />
       </div>
       <Textarea
+        placeholder="Ask us anything..."
         className={cn(
           `flex-1 resize-none overflow-y-auto max-h-[80%] 
                   border border-none rounded-lg
-                  px-4 py-4 shadow-none focus-visible:ring-0`,
+                  px-4 py-4 shadow-none focus-visible:ring-0
+                  text-2`,
           className
         )}
         onKeyDown={(e) => {
@@ -38,7 +40,7 @@ export function ChatInput({ className }: ChatInputProps) {
       <Button
         type="button"
         className="inline-flex bg-btn items-center justify-center gap-2 px-2 w-[94px] py-2.5
-                   rounded-[10px] shadow-button-shadow h-auto absolute right-4 bottom-4"
+                   rounded-[10px] shadow-button-shadow h-auto absolute right-4 bottom-4 hover:[background:var(--background-btn-active)]"
       >
         <span>Send</span>
         <SendArrowIcon className="h-6! w-6!" />
