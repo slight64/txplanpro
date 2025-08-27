@@ -1,6 +1,13 @@
-const PlusIcon = () => {
+import type { IconPropsType } from "@/shared/types/types";
+
+const PlusIcon = (props: IconPropsType) => {
   return (
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg
+      {...props}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <g clipPath="url(#clip0_13_2873)">
         <path
           fillRule="evenodd"

@@ -4,6 +4,7 @@ import type { ComponentType, SVGProps } from "react";
 interface NavigationItemProps {
   icon: ComponentType<SVGProps<SVGSVGElement>>;
   label: string;
+  count?: number;
   isActive?: boolean;
   onClick?: () => void;
 }
@@ -11,6 +12,7 @@ interface NavigationItemProps {
 export const NavigationItem = ({
   icon: Icon,
   label,
+  count,
   isActive = false,
   onClick,
 }: NavigationItemProps) => {
@@ -31,7 +33,7 @@ export const NavigationItem = ({
           isActive ? "text-background-light" : "text-text-black"
         }`}
       >
-        {label}
+        {label} {count ? `(${count})` : ""}
       </span>
     </Button>
   );

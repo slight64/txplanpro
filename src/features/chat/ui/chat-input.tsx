@@ -1,28 +1,48 @@
 import FileIcon from "@/shared/assets/icons/FileIcon";
 import MicIcon from "@/shared/assets/icons/MicIcon";
 import SendArrowIcon from "@/shared/assets/icons/SendArrowIcon";
+import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
+import { Textarea } from "@/shared/ui/textarea";
 
-export const ChatInput = () => {
-  const handleSend = () => {
-    console.log("Send message");
-  };
+type ChatInputProps = {
+  className?: string;
+};
 
+export function ChatInput({ className }: ChatInputProps) {
   return (
-    <div className="flex min-h-7 items-center justify-between self-stretch w-full rounded-lg">
-      <div className="flex gap-1">
-        <MicIcon />
-        <FileIcon />
+    <div
+      className={cn(
+        `bg-[#e8eef3] rounded-3xl overflow-hidden border border-solid border-[#774be5] relative `,
+        className
+      )}
+    >
+      <div className="flex gap-2 py-1 absolute left-2 bottom-4.5">
+        <MicIcon className="h-7! w-7! cursor-pointer" />
+        <FileIcon className="h-7! w-7!  cursor-pointer" />
       </div>
+      <Textarea
+        className={cn(
+          `flex-1 resize-none overflow-y-auto max-h-[80%] 
+                  border border-none rounded-lg
+                  px-4 py-4 shadow-none focus-visible:ring-0`,
+          className
+        )}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+          }
+        }}
+      />
+
       <Button
-        className="inline-flex bg-btn items-center justify-center gap-3 px-3 py-2 rounded-[10px] shadow-button-shadow h-auto"
-        onClick={handleSend}
+        type="button"
+        className="inline-flex bg-btn items-center justify-center gap-2 px-2 w-[94px] py-2.5
+                   rounded-[10px] shadow-button-shadow h-auto absolute right-4 bottom-4"
       >
-        <span className="w-fit font-button-text font-[number:var(--button-text-font-weight)] text-background-light text-[length:var(--button-text-font-size)] tracking-[var(--button-text-letter-spacing)] leading-[var(--button-text-line-height)] whitespace-nowrap [font-style:var(--button-text-font-style)]">
-          Send
-        </span>
+        <span>Send</span>
         <SendArrowIcon className="h-6! w-6!" />
       </Button>
     </div>
   );
-};
+}

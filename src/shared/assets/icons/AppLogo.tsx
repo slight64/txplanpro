@@ -1,6 +1,9 @@
-export const AppLogo = () => {
+import type { IconPropsType } from "@/shared/types/types";
+
+export const AppLogo = (props: IconPropsType) => {
   return (
     <svg
+      {...props}
       width="30"
       height="30"
       viewBox="0 0 30 30"

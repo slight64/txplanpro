@@ -1,6 +1,9 @@
-const FileIcon = () => {
+import type { IconPropsType } from "@/shared/types/types";
+
+const FileIcon = (props: IconPropsType) => {
   return (
     <svg
+      {...props}
       width="28"
       height="28"
       viewBox="0 0 28 28"

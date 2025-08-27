@@ -1,6 +1,9 @@
-const PatientIcon = () => {
+import type { IconPropsType } from "@/shared/types/types";
+
+const PatientIcon = (props: IconPropsType) => {
   return (
     <svg
+      {...props}
       width="25"
       height="24"
       viewBox="0 0 25 24"

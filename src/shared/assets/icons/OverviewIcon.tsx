@@ -1,6 +1,9 @@
-const OverviewIcon = () => {
+import type { IconPropsType } from "@/shared/types/types";
+
+const OverviewIcon = (props: IconPropsType) => {
   return (
     <svg
+      {...props}
       width="24"
       height="24"
       viewBox="0 0 24 24"

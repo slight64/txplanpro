@@ -1,6 +1,9 @@
-const SearchIcon = () => {
+import type { IconPropsType } from "@/shared/types/types";
+
+const SearchIcon = (props: IconPropsType) => {
   return (
     <svg
+      {...props}
       width="16"
       height="16"
       viewBox="0 0 16 16"

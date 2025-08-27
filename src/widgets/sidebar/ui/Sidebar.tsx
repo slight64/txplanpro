@@ -28,6 +28,7 @@ export const Sidebar = () => {
             icon={item.icon}
             label={item.label}
             isActive={item.isActive}
+            count={item.count}
           />
         ))}
 

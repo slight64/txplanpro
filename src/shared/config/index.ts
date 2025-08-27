@@ -16,21 +16,25 @@ export const NAVIGATION_ITEMS = [
   {
     icon: OverviewIcon,
     label: "Overview",
+    count: 0,
     isActive: false,
   },
   {
     icon: AppPlansIcon,
-    label: "All plans (4)",
+    label: "All plans",
+    count: 4,
     isActive: false,
   },
   {
     icon: TodoIcon,
-    label: "To-do plans (2)",
+    label: "To-do plans",
+    count: 2,
     isActive: false,
   },
   {
     icon: PresentIcon,
-    label: "Ready to present (2)",
+    label: "Ready to present",
+    count: 2,
     isActive: false,
   },
 ] as const;
